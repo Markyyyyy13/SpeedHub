@@ -1,0 +1,16 @@
+if ON_button.clicked:
+    start_timer(egg_hatch_duration)
+    update_status("Egg skip timer running…")
+
+if OFF_button.clicked:
+    pause_timer()
+    update_status("Timer paused at " + current_time_remaining)
+
+if timer.reaches_zero:
+    if auto_skip_enabled:
+        skipEgg()
+        update_status("Egg skipped successfully!")
+    if sound_enabled:
+        playSound("ding.mp3")
+
+updateProgressBar(elapsed_time / total_duration)
